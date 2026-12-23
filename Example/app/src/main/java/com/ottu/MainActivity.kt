@@ -181,6 +181,7 @@ class MainActivity : AppCompatActivity() {
         etApiKey.setText(apiKey)
         etCustomerId.setText(customerId)
         etPhone.setText(customerPhone)
+        etEmail.setText(customerEmail)
         etCardExpire.filters = arrayOf(
             InputFilter.LengthFilter(3), InputFilter { source, _, _, dest, dstart, dend ->
                 val newText = dest.replaceRange(dstart, dend, source.toString()).toString()
@@ -258,6 +259,7 @@ class MainActivity : AppCompatActivity() {
             apiKey = etApiKey.text.toString()
             customerId = etCustomerId.text.toString()
             customerPhone = etPhone.text.toString()
+            customerEmail = etEmail.text.toString().trim()
 
             if (customerId?.isEmpty() == true) {
                 customerId = null
