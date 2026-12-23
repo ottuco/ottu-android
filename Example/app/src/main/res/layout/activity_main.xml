@@ -386,6 +386,22 @@
             android:layout_height="wrap_content"
             android:text="Get Session Id" />
 
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilSessionId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Session ID (paste one, or use Get Session Id)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSessionId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="textNoSuggestions"
+                android:maxLines="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPay"
             android:layout_width="match_parent"

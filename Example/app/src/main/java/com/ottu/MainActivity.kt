@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -111,6 +112,7 @@ class MainActivity : AppCompatActivity() {
             if (result.resultCode == RESULT_OK) {
                 currentSessionId = null
                 currentPreloadPayload = null
+                binding?.etSessionId?.text = null
                 binding?.btnPay?.isEnabled = false
             }
         }
@@ -142,6 +144,17 @@ class MainActivity : AppCompatActivity() {
 
     private fun ActivityMainBinding.setupViews() {
         btnPay.isEnabled = currentSessionId != null
+
+        // A session can also be created elsewhere and pasted in. It has no preload payload,
+        // so the SDK fetches the session details itself.
+        etSessionId.doAfterTextChanged { text ->
+            val sessionId = text?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+            if (sessionId != currentSessionId) {
+                currentSessionId = sessionId
+                currentPreloadPayload = null
+            }
+            btnPay.isEnabled = sessionId != null
+        }
 
         spLanguage.adapter = ArrayAdapter(
             this@MainActivity,
@@ -294,12 +307,17 @@ class MainActivity : AppCompatActivity() {
                 Log.d("MainActivity", "session: ${it.session_id}")
                 this@MainActivity.currentSessionId = it.session_id
                 this@MainActivity.currentPreloadPayload = it.sdk_setup_preload_payload
+                etSessionId.setText(it.session_id)
                 btnPay.isEnabled = true
             }
         }
 
         btnPay.setOnSingleClickListener {
             root.hideSoftKeyboard()
+            // With a pasted session, Get Session Id has not read these fields yet.
+            amount = etAmount.text.toString().toDoubleOrNull() ?: 0.0
+            merchantId = etMerchantId.text.toString().trim()
+            apiKey = etApiKey.text.toString().trim()
             val useCustomStrings = binding?.cbUseCustomText?.isChecked == true
             val formsOfPayment = getFormsOfPayment()
 
