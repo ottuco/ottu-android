@@ -147,7 +147,8 @@ class CheckoutSampleActivity : AppCompatActivity() {
             }
         }
 
-        if (savedInstanceState == null) {
+        // After Android ends the app in the background, the SDK closes its old screens, so start again.
+        if (savedInstanceState == null || !Checkout.isInitialized) {
             initSdk()
         }
 
